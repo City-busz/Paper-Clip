@@ -49,9 +49,8 @@ public class PaperClip.DocumentThumbnail : Adw.Bin {
     private async void generate_png () {
         try {
             Poppler.Page page = document.get_page_for_index (0);
-            string basename = document.original_file.get_basename ();
             thumbnail_image.clear ();
-            Gdk.Texture thumbnail_texture = yield thumbnailer.create_thumbnail (page, basename);
+            Gdk.Texture thumbnail_texture = yield thumbnailer.create_thumbnail (page);
             thumbnail_image.paintable = scale_thumbnail (thumbnail_texture);
         }
         catch (Error e) {
